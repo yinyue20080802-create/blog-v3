@@ -1,26 +1,8 @@
 /* Scene and glass tokens follow the existing Nuxt light/dark preference. */
-:root, .light {
-	--scene-veil: rgb(230 237 246 / 76%);
-	--snow-opacity: 0.6;
-	--glass-bg: rgb(245 248 252 / 76%);
-	--glass-edge: rgb(255 255 255 / 50%);
-	--glass-fallback: #EAF0F7;
-	--c-text: #192638;
-	--c-text-1: rgb(38 54 74);
-	--c-text-2: rgb(69 86 107);
-	--c-text-3: rgb(101 117 138);
-	--c-bg: #F1F5FA;
-	--c-bg-1: #E9EFF7;
-	--c-bg-2: rgb(207 219 234 / 46%);
-	--c-bg-3: #DCE5F0;
-	--c-bg-a50: rgb(235 242 250 / 65%);
-	--c-bg-a80: rgb(238 244 251 / 90%);
-	--c-border: rgb(96 120 150 / 22%);
-	--ld-bg-card: var(--glass-bg);
-	--ld-bg-blur: var(--c-bg-a80);
-}
 
-.dark {
+/* Both theme buttons use the same moonlit palette; the light button no longer
+   switches to a bright white scene. */
+:root, .light, .dark {
 	--scene-veil: rgb(8 16 28 / 12%);
 	--snow-opacity: 0.85;
 	--glass-bg: rgb(65 79 98 / 56%);
@@ -39,6 +21,7 @@
 	--c-border: rgb(197 217 239 / 18%);
 	--ld-bg-card: var(--glass-bg);
 	--ld-bg-blur: var(--c-bg-a80);
+	color-scheme: dark;
 }
 
 #blog-root {
