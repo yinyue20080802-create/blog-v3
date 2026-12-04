@@ -1,0 +1,153 @@
+/* Scene and glass tokens follow the existing Nuxt light/dark preference. */
+:root, .light {
+	--scene-veil: rgb(230 237 246 / 76%);
+	--snow-opacity: 0.6;
+	--glass-bg: rgb(245 248 252 / 76%);
+	--glass-edge: rgb(255 255 255 / 50%);
+	--glass-fallback: #EAF0F7;
+	--c-text: #192638;
+	--c-text-1: rgb(38 54 74);
+	--c-text-2: rgb(69 86 107);
+	--c-text-3: rgb(101 117 138);
+	--c-bg: #F1F5FA;
+	--c-bg-1: #E9EFF7;
+	--c-bg-2: rgb(207 219 234 / 46%);
+	--c-bg-3: #DCE5F0;
+	--c-bg-a50: rgb(235 242 250 / 65%);
+	--c-bg-a80: rgb(238 244 251 / 90%);
+	--c-border: rgb(96 120 150 / 22%);
+	--ld-bg-card: var(--glass-bg);
+	--ld-bg-blur: var(--c-bg-a80);
+}
+
+.dark {
+	--scene-veil: rgb(8 16 28 / 12%);
+	--snow-opacity: 0.85;
+	--glass-bg: rgb(65 79 98 / 56%);
+	--glass-edge: rgb(214 229 247 / 16%);
+	--glass-fallback: #2A3748;
+	--c-text: #F4F7FC;
+	--c-text-1: #E6EDF6;
+	--c-text-2: #C6D1DF;
+	--c-text-3: #A4B3C6;
+	--c-bg: #162231;
+	--c-bg-1: #111C2A;
+	--c-bg-2: rgb(17 28 44 / 35%);
+	--c-bg-3: #304056;
+	--c-bg-a50: rgb(30 43 61 / 65%);
+	--c-bg-a80: rgb(30 43 61 / 92%);
+	--c-border: rgb(197 217 239 / 18%);
+	--ld-bg-card: var(--glass-bg);
+	--ld-bg-blur: var(--c-bg-a80);
+}
+
+#blog-root {
+	min-height: 100svh;
+	isolation: isolate;
+}
+
+/* Outlines do not change the established card geometry or grid layout. */
+#blog-root .card,
+#blog-aside > .blog-widget,
+#blog-sidebar .search-btn,
+#blog-sidebar .sidebar-nav-item.active {
+	box-shadow: inset 0 1px 0 var(--glass-edge), 0 8px 28px rgb(4 12 24 / 12%);
+	outline: 1px solid var(--glass-edge);
+	outline-offset: -1px;
+	background-color: var(--glass-bg);
+	-webkit-backdrop-filter: blur(14px);
+	backdrop-filter: blur(14px);
+}
+
+#blog-aside > .blog-widget {
+	border-radius: 0.8rem;
+}
+
+/* The complete widget is glass, with a quiet inset surface for its contents. */
+#blog-aside .widget-body.widget-card {
+	background-color: var(--c-bg-2);
+}
+
+/* Keep long-form text readable when the lake and snow sit behind it. */
+#main-content > .article,
+#main-content > .post-header:not(.has-cover),
+#main-content > .post-footer {
+	border-radius: 0.8rem;
+	background-color: var(--c-bg-a80);
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+	#blog-root .card,
+	#blog-aside > .blog-widget,
+	#blog-sidebar .search-btn,
+	#blog-sidebar .sidebar-nav-item.active {
+		background-color: var(--glass-fallback);
+	}
+}
+
+@media print {
+	.moonlit-scene { display: none; }
+}
+
+#blog-aside > .moonlit-widget { padding: 0.8rem; }
+.moonlit-widget .widget-header {
+	padding: 0.2rem 0 0.9rem;
+	font-size: 1.15rem;
+	font-weight: 700;
+	color: var(--c-text);
+}
+.moonlit-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 0.4rem;
+}
+.moonlit-tile {
+	display: flex;
+	align-items: center;
+	gap: 0.55rem;
+	min-width: 0;
+	padding: 0.7rem 0.45rem;
+	border-radius: 0.65rem;
+	background: var(--c-bg-2);
+}
+.moonlit-tile > .iconify {
+	flex-shrink: 0;
+	font-size: 1.6rem;
+}
+.moonlit-tile strong, .moonlit-tile span:not(.iconify) { display: block; }
+.moonlit-tile strong, .moonlit-tile dd {
+	font-size: 0.78rem;
+	font-weight: 650;
+	color: var(--c-text);
+}
+.moonlit-tile dt, .moonlit-tile span:not(.iconify) {
+	font-size: 0.72rem;
+	color: var(--c-text-2);
+}
+.stats-grid .moonlit-tile { gap: 0.4rem; }
+.stats-grid dd { font-size: 0.76rem; }
+.repo-tile { grid-column: 1 / -1; }
+.repo-tile:hover { background: var(--c-primary-soft); }
+.repo-tile .external-icon {
+	margin-inline-start: auto;
+	font-size: 1rem;
+}
+.moonlit-contact {
+	display: flex;
+	flex-direction: column;
+	gap: 0.9rem;
+	padding: 1.2rem 0.9rem;
+	border-radius: 0.8rem;
+	background: linear-gradient(90deg, rgb(15 20 36 / 95%), rgb(15 20 36 / 35%)), url("/assets/backgrounds/moonlit-snow.webp") 65% 6% / 220% auto;
+	color: #F1EFFB;
+}
+.moonlit-contact strong {
+	font-size: 1.5rem;
+	letter-spacing: 0.1em;
+	color: #C3B6EC;
+}
+.moonlit-contact > span { font-size: 1.05rem; }
+.qq-number {
+	border-bottom: 1px dashed currentcolor;
+	user-select: all;
+}

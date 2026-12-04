@@ -1,9 +1,11 @@
 <template>
-<BlogWidget card title="博客/技术社区">
- <p class="empty-info">暂无信息</p>
+<BlogWidget class="moonlit-widget">
+	<template #title>
+		<Icon name="tabler:message-dots" />技术/问题交流
+	</template>
+	<div class="moonlit-contact">
+		<strong>个人 qq 号</strong>
+		<span><Icon name="tabler:brand-qq" /> <span class="qq-number">2065328667</span></span>
+	</div>
 </BlogWidget>
 </template>
-
-<style scoped>
-.empty-info { padding: 0.5em; color: var(--c-text-3); }
-</style>

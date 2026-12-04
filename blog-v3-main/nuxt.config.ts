@@ -65,6 +65,7 @@ export default defineNuxtConfig({
 		'@/assets/css/font.css',
 		'@/assets/css/main.css',
 		'@/assets/css/reusable.css',
+		'@/assets/css/moonlit.css',
 	],
 
 	// @keep-sorted
@@ -155,8 +156,8 @@ export default defineNuxtConfig({
 	],
 
 	colorMode: {
-		preference: 'system',
-		fallback: 'light',
+		preference: 'dark',
+		fallback: 'dark',
 		classSuffix: '',
 	},
 

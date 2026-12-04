@@ -14,6 +14,7 @@ interface CategoryEntry {
 export default defineEventHandler(async (event) => {
 	const stats = {
 		total: { posts: 0, words: 0 },
+		lastUpdated: null as string | null,
 		annual: <Record<number, StatsEntry>>{},
 		categories: <CategoryEntry[]>[],
 		tags: <string[]>[],
@@ -51,6 +52,14 @@ export default defineEventHandler(async (event) => {
 		// 文章/总字数计数
 		stats.total.posts++
 		stats.total.words += post.readingTime.words
+
+		// Article dates, not build time, determine the latest content update.
+		try {
+			const updated = toZonedTemporal(post.updated || post.date || '').toInstant().toString()
+			if (!stats.lastUpdated || Date.parse(updated) > Date.parse(stats.lastUpdated))
+				stats.lastUpdated = updated
+		}
+		catch { /* Undated posts still contribute to the counts. */ }
 
 		// 年文章/年字数计数
 		try {
