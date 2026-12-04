@@ -9,7 +9,7 @@ const basicConfig = {
 	author: {
 		name: '銀月浣情瀾.',
 
-		avatar: 'https://www.zhilu.site/api/avatar.png',
+		avatar: '/assets/avatar/ink-flute.jpg',
 		email: '',
 		homepage: '',
 	},
@@ -33,6 +33,8 @@ const blogConfig = {
 	...basicConfig,
 
 	article: {
+		/** 全页共享快照开销较大；月夜飘雪主题使用轻量淡入。 */
+		sharedTransition: false,
 		categories: {
 			[basicConfig.defaultCategory]: { icon: 'tabler:circle-dashed' },
 			/** 实践可复用操作经验：工具/系统/部署/排障 */

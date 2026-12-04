@@ -42,6 +42,8 @@
 }
 
 #blog-root {
+	--motion-duration: 0.18s;
+	--motion-delay: 0.025s;
 	min-height: 100svh;
 	isolation: isolate;
 }
@@ -55,8 +57,12 @@
 	outline: 1px solid var(--glass-edge);
 	outline-offset: -1px;
 	background-color: var(--glass-bg);
-	-webkit-backdrop-filter: blur(14px);
-	backdrop-filter: blur(14px);
+	-webkit-backdrop-filter: blur(10px);
+	backdrop-filter: blur(10px);
+}
+
+#blog-root .card {
+	transition: transform 0.15s, box-shadow 0.15s, background-color 0.15s;
 }
 
 #blog-aside > .blog-widget {

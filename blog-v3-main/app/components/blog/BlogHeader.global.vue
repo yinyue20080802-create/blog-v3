@@ -21,6 +21,8 @@ const appConfig = useAppConfig()
 
 	<NuxtImg
 		:src="appConfig.header.logo"
+		width="48"
+		height="48"
 		class="blog-logo round-cobblestone"
 		:class="{ circle: appConfig.header.showTitle }"
 		:alt="appConfig.title"

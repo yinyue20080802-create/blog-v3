@@ -2,7 +2,9 @@ import { once } from 'es-toolkit/function'
 
 /** 卡片与文章页头使用共享快照；栏目切换保留布局和 widget 的原生动画。 */
 export default defineNuxtPlugin((nuxtApp) => {
-	if (!document.startViewTransition)
+	// Animated snow and glass make full-page snapshots expensive. Keep the
+	// existing native entry animations without holding navigation for a snapshot.
+	if (!useAppConfig().article.sharedTransition || !document.startViewTransition)
 		return
 
 	const router = useRouter()

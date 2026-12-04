@@ -3,7 +3,7 @@ const { slots } = provideLayoutSlots()
 </script>
 
 <template>
-<NuxtLoadingIndicator />
+<NuxtLoadingIndicator :throttle="0" />
 <NuxtRouteAnnouncer :style="{ position: 'absolute' }" />
 <BlogSkipToContent />
 <BlogSidebar />

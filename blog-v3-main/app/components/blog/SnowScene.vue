@@ -2,7 +2,7 @@
 const visibility = useDocumentVisibility()
 
 // Deterministic values keep SSR and hydration identical. Only transforms animate.
-const flakes = Array.from({ length: 40 }, (_, index) => ({
+const flakes = Array.from({ length: 28 }, (_, index) => ({
 	'--x': `${(index * 37 + 11) % 100}%`,
 	'--size': `${2 + index % 4}px`,
 	'--duration': `${22 + index % 19}s`,
@@ -62,7 +62,7 @@ const flakes = Array.from({ length: 40 }, (_, index) => ({
 }
 
 @media (max-width: 768px) {
-	.snowflake:nth-child(n + 19) { display: none; }
+	.snowflake:nth-child(n + 15) { display: none; }
 }
 
 @media (prefers-reduced-motion: reduce), print {
