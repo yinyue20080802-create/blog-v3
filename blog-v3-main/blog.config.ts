@@ -18,7 +18,7 @@ const basicConfig = {
 		name: '署名-非商业性使用-相同方式共享 4.0 国际',
 		url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.zh-hans',
 	},
-	favicon: 'https://www.zhilu.site/api/icon.png',
+	favicon: '/assets/avatar/ink-flute-icon.png',
 	language: 'zh-CN',
 	timeEstablished: '2026-12-03',
 	timeZone: 'Asia/Shanghai',
