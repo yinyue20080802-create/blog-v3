@@ -197,6 +197,17 @@ export default defineNuxtConfig({
 	},
 
 	hooks: {
+		'pages:extend': (pages) => {
+			// Use the same dark rendering on every route, including code blocks,
+			// diagrams and overlays, regardless of the selected theme button.
+			const pending = [...pages]
+			while (pending.length) {
+				const page = pending.pop()!
+				page.meta = { ...page.meta, colorMode: 'dark' }
+				if (page.children)
+					pending.push(...page.children)
+			}
+		},
 		'ready': () => {
 			console.info(`
 ================================
