@@ -1,24 +1,20 @@
+
 import type { FeedGroup } from './types/feed'
 
 export default [
 	{
-		name: '清晰体验',
-		desc: '使用 Clarity 博客主题构建的网站。',
+		name: 'Every encounter is a gift',
+		desc: 'Welcome to my blog',
 		entries: [],
 	},
 	{
-		name: '网上邻居',
+		name: '我的朋友',
 		desc: '哔——啵——电波通讯中，欢迎常来串门。',
 		entries: [],
 	},
 	{
-		name: 'XUPTers',
-		desc: '西安邮电大学的校友们。',
-		entries: [],
-	},
-	{
-		name: '知识分享',
-		desc: '“AI时代”创作分享/知识内容收集。',
+		name: 'LFEVU-CSTA',
+		desc: '网络空间安全技术协会的会友们。',
 		entries: [],
 	},
 	{
