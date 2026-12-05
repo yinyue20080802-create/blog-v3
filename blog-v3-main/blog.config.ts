@@ -3,7 +3,7 @@ import type { FeedEntry } from './app/types/feed'
 const basicConfig = {
 
 	title: '銀月浣情瀾.',
-	subtitle: '记录技术，探索未知，留下成长的轨迹。',
+	subtitle: '月光落在代码里，故事留在文字间。',
 	// 长 description 利好于 SEO
 	description: '銀月浣情瀾. 的个人博客，记录编程开发、网络安全、算法学习、Linux 实践与大学生活。',
 	author: {
@@ -11,7 +11,7 @@ const basicConfig = {
 
 		avatar: '/assets/avatar/ink-flute.jpg',
 		email: '',
-		homepage: '',
+		homepage: 'https://www.lzy0802.cn/',
 	},
 	copyright: {
 		abbr: 'CC BY-NC-SA 4.0',
@@ -22,7 +22,7 @@ const basicConfig = {
 	language: 'zh-CN',
 	timeEstablished: '2026-12-03',
 	timeZone: 'Asia/Shanghai',
-	url: '',
+	url: 'https://www.lzy0802.cn/',
 	defaultCategory: '未分类',
 }
 

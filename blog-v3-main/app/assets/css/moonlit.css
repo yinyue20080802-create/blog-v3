@@ -64,6 +64,10 @@
 	border-radius: 0.8rem;
 	background-color: var(--c-bg-a80);
 }
+/* 文章正文左右留白 */
+#main-content > .article {
+  padding: 24px 32px;
+}
 
 @supports not (backdrop-filter: blur(1px)) {
 	#blog-root .card,
