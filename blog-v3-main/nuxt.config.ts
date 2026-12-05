@@ -152,6 +152,7 @@ export default defineNuxtConfig({
 		'@pinia/nuxt',
 		'@vueuse/nuxt',
 		'nuxt-llms',
+		'@vercel/analytics',
 		'unplugin-yaml/nuxt',
 	],
 
