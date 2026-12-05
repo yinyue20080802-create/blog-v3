@@ -84,6 +84,7 @@ export default defineNuxtConfig({
 
 	// @keep-sorted
 	routeRules: {
+		'/api/visitor': { prerender: false, cache: false, headers: { 'Cache-Control': 'private, no-store' } },
 		...mapValues(redirectList, to => ({ redirect: { to, statusCode: 308 as const } })),
 		'/api/stats': { prerender: true, headers: { 'Content-Type': 'application/json' } },
 		'/atom.xml': { prerender: true, headers: { 'Content-Type': 'application/xml' } },
@@ -150,9 +151,9 @@ export default defineNuxtConfig({
 		'@nuxtjs/color-mode',
 		'@nuxtjs/seo',
 		'@pinia/nuxt',
+		'@vercel/analytics',
 		'@vueuse/nuxt',
 		'nuxt-llms',
-		'@vercel/analytics',
 		'unplugin-yaml/nuxt',
 	],
 

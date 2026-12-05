@@ -22,6 +22,7 @@ const { data: previewCount } = useAsyncData(
 <template #aside>
 	<WidgetBlogStats />
 	<WidgetBlogTech />
+	<WidgetVisitorInfo />
 	<WidgetCommGroup />
 </template>
 
