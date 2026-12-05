@@ -11,16 +11,18 @@ test('all 34 provincial regions contain five distinct blessings', () => {
 	}
 	for (let i = 0; i < 5; i++) {
 		const greeting = createVisitorGreeting('CN', 'CN-41', 'Luohe', () => i / 5)
-		assert.equal(greeting.location, '河南 漯河')
+		assert.equal(greeting.location, '中国 河南')
 		assert.equal(greeting.message, provinces['41']!.messages[i])
 	}
 })
 
 test('municipalities and HK/MO/TW use domestic blessings without duplicate city names', () => {
-	assert.equal(createVisitorGreeting('CN', '11', 'Beijing').location, '北京')
+	assert.equal(createVisitorGreeting('CN', '11', 'Beijing').location, '中国 北京')
+	assert.equal(createVisitorGreeting('CN', '41', 'Zhengzhou').location, '中国 河南')
+	assert.equal(createVisitorGreeting('CN', '', 'Luohe').location, '中国')
 	for (const [country, code] of [['HK', '81'], ['MO', '82'], ['TW', '71']]) {
 		const greeting = createVisitorGreeting(country!, '', '', () => 0)
-		assert.equal(greeting.location, provinces[code!]!.name)
+		assert.equal(greeting.location, `中国 ${provinces[code!]!.name}`)
 		assert.equal(greeting.message, provinces[code!]!.messages[0])
 	}
 })

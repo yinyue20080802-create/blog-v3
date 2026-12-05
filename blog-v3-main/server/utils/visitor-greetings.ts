@@ -257,79 +257,13 @@ export interface VisitorGreeting {
 	located: boolean
 }
 
-// Edge city names may be romanized. Translate common names without a network request;
-// retain the supplied spelling for other cities instead of guessing.
-const cityNames: Record<string, string> = Object.fromEntries(`
-beijing|北京
-tianjin|天津
-shijiazhuang|石家庄
-taiyuan|太原
-hohhot|呼和浩特
-shenyang|沈阳
-changchun|长春
-harbin|哈尔滨
-shanghai|上海
-nanjing|南京
-hangzhou|杭州
-hefei|合肥
-fuzhou|福州
-nanchang|南昌
-jinan|济南
-zhengzhou|郑州
-wuhan|武汉
-changsha|长沙
-guangzhou|广州
-nanning|南宁
-haikou|海口
-chongqing|重庆
-chengdu|成都
-guiyang|贵阳
-kunming|昆明
-lhasa|拉萨
-xian|西安
-lanzhou|兰州
-xining|西宁
-yinchuan|银川
-urumqi|乌鲁木齐
-taipei|台北
-hongkong|香港
-macau|澳门
-macao|澳门
-luohe|漯河
-luoyang|洛阳
-kaifeng|开封
-shenzhen|深圳
-dongguan|东莞
-foshan|佛山
-zhuhai|珠海
-xiamen|厦门
-quanzhou|泉州
-suzhou|苏州
-wuxi|无锡
-nantong|南通
-yangzhou|扬州
-ningbo|宁波
-wenzhou|温州
-jiaxing|嘉兴
-shaoxing|绍兴
-qingdao|青岛
-yantai|烟台
-weifang|潍坊
-dalian|大连
-guilin|桂林
-sanya|三亚
-mianyang|绵阳
-`.trim().split('\n').map(row => row.split('|')))
-
 export function createVisitorGreeting(country: string, region: string, city: string, random = Math.random): VisitorGreeting {
 	const domesticRegion = ({ HK: '81', MO: '82', TW: '71' } as Record<string, string>)[country]
 	const province = provinces[domesticRegion || region.replace(/^CN-/, '')]
 	const domestic = country === 'CN' || !!domesticRegion
 	if (domestic) {
-		const name = province?.name || '中国'
-		city = cityNames[city.toLowerCase().replace(/[\s'-]/g, '')] || city
 		return {
-			location: [name, city !== name ? city : ''].filter(Boolean).join(' '),
+			location: ['中国', province?.name].filter(Boolean).join(' '),
 			message: province?.messages[Math.min(4, Math.max(0, Math.floor(random() * 5)))] || '愿山河锦绣伴你前行，心有暖阳，岁岁安康。',
 			located: true,
 		}
