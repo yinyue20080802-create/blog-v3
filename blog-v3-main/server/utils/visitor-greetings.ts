@@ -1,3 +1,5 @@
+import { resolveProvinceCode } from './visitor-regions'
+
 // Original blessings inspired by local landscapes and culture, not quotations.
 // Each provincial entry expands to five stored messages; only one is sent to the browser.
 const provinceRows = [
@@ -259,7 +261,8 @@ export interface VisitorGreeting {
 
 export function createVisitorGreeting(country: string, region: string, city: string, random = Math.random): VisitorGreeting {
 	const domesticRegion = ({ HK: '81', MO: '82', TW: '71' } as Record<string, string>)[country]
-	const province = provinces[domesticRegion || region.replace(/^CN-/, '')]
+	const provinceCode = domesticRegion || resolveProvinceCode(region, city)
+	const province = provinceCode ? provinces[provinceCode] : undefined
 	const domestic = country === 'CN' || !!domesticRegion
 	if (domestic) {
 		return {

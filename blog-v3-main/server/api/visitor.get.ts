@@ -14,9 +14,12 @@ export default defineEventHandler((event) => {
 			return ''
 		}
 	}
-	return createVisitorGreeting(
-		read('x-vercel-ip-country').toUpperCase(),
-		read('x-vercel-ip-country-region'),
-		read('x-vercel-ip-city'),
-	)
+	const country = read('x-vercel-ip-country').toUpperCase()
+	const region = read('x-vercel-ip-country-region')
+	const city = read('x-vercel-ip-city')
+	return {
+		...createVisitorGreeting(country, region, city),
+		// Retain the provider's region format for diagnosing deployed responses; no IP address.
+		region,
+	}
 })
